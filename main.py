@@ -27,7 +27,24 @@ def audit(line: str) -> list[str]:
             problems.append(f"required beat missing: {phrase}")
     if "http" in line.lower():
         problems.append("no links in the excuse")
+    problems.extend(polish(line))
     return problems
+
+
+def polish(line: str) -> list[str]:
+    """Second pass: ask first, bloat second, date punchline last."""
+    notes = []
+    if not line.startswith("I only need one more dependency:"):
+        notes.append("the ask opens the excuse")
+    if not line.endswith("parse a date."):
+        notes.append("close on the date nobody can parse")
+    if line.count("dependency") != 1:
+        notes.append("one dependency asked for, exactly")
+    if "  " in line:
+        notes.append("single spaces throughout")
+    if not 16 <= len(line.split()) <= 24:
+        notes.append("one tight spoken line")
+    return notes
 
 
 def main() -> int:
